@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 
@@ -30,5 +31,15 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World' });
 });
+
+// Test error route
+if (process.env.NODE_ENV === 'test') {
+  app.get('/error-test', () => {
+    throw new Error('Test Error');
+  });
+}
+
+// Error handling middleware
+app.use(errorHandler);
 
 export default app;
