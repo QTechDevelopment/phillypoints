@@ -1,6 +1,7 @@
 import express from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 
@@ -30,5 +31,8 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World' });
 });
+
+// Centralized error handling
+app.use(errorHandler);
 
 export default app;
