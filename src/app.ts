@@ -25,8 +25,8 @@ const limiter = rateLimit({
 // Apply the rate limiting middleware to all requests
 app.use(limiter);
 
-// Parse JSON bodies
-app.use(express.json());
+// Parse JSON bodies (limit to 10kb to prevent DoS)
+app.use(express.json({ limit: '10kb' }));
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World' });
