@@ -26,7 +26,7 @@ const limiter = rateLimit({
 app.use(limiter);
 
 // Parse JSON bodies
-app.use(express.json());
+app.use(express.json({ limit: '10kb' }));
 
 app.get('/', (req, res) => {
   res.json({ message: 'Hello World' });
